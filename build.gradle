@@ -26,6 +26,14 @@ dependencies {
 }
 
 test {
+    if(System.getenv('CI')) {
+        useJUnitPlatform() {
+            includeTags 'acceptanceTest'
+            }
+        } else {
+            useJUnitPlatform()
+        }
+    }
     useJUnitPlatform()
     testLogging {
         events "passed", "skipped", "failed", "standardOut", "standardError"
